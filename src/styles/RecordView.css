@@ -1,0 +1,5 @@
+.rv-container{display:flex;flex-direction:column;gap:10px}
+.rv-row{display:flex;gap:12px;border-bottom:1px solid #eef2ff;padding:10px 0}
+.rv-label{min-width:160px;color:#344054;font-weight:700}
+.rv-value{color:#0f172a;white-space:pre-wrap;font-family:Inter,monospace;background:#fbfdff;padding:8px;border-radius:6px;border:1px solid #eef2ff}
+.rv-empty{color:#64748b}

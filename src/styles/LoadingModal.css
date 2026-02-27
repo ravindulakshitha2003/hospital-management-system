@@ -1,0 +1,12 @@
+.loading-backdrop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(10,12,20,0.45),rgba(10,12,20,0.6));z-index:11000}
+.loading-card{background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,252,255,0.98));padding:28px 28px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 18px 40px rgba(10,20,40,0.45);min-width:260px}
+.loader-ring{width:72px;height:72px;display:flex;align-items:center;justify-content:center}
+.ring{width:72px;height:72px;transform:rotate(-90deg)}
+.ring-bg{stroke:#e6eefb}
+.ring-fg{stroke:url(#grad);stroke-linecap:round;stroke-dasharray:126;stroke-dashoffset:80;animation:ring-spin 1.4s cubic-bezier(.2,.8,.2,1) infinite}
+.loading-message{font-size:15px;color:#102a43;font-weight:600;text-align:center}
+
+@keyframes ring-spin{0%{stroke-dashoffset:126;transform:rotate(0deg)}50%{stroke-dashoffset:40;transform:rotate(180deg)}100%{stroke-dashoffset:126;transform:rotate(360deg)}}
+
+/* Fallback small screens */
+@media(max-width:420px){.loading-card{padding:18px;width:88vw}}

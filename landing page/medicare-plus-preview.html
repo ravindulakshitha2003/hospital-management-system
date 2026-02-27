@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare Plus – World-Class Healthcare</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+:root{--primary:#0a7ea4;--primary-dark:#065f7a;--primary-light:#e0f4fb;--teal:#14b8a6;--teal-dark:#0d9488;--text-dark:#0f1f2e;--text-mid:#4a5568;--text-light:#718096;--bg-light:#f7fafb;--bg-white:#ffffff;--border:#e2ecf0;--shadow-sm:0 2px 12px rgba(10,126,164,.08);--shadow-md:0 8px 32px rgba(10,126,164,.14);--shadow-lg:0 20px 60px rgba(10,126,164,.18);--radius:16px;--font-display:'Playfair Display',Georgia,serif;--font-body:'DM Sans',sans-serif}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text-dark);background:var(--bg-white);overflow-x:hidden;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:var(--font-display);font-weight:700;line-height:1.25}
+a{color:var(--primary);text-decoration:none;transition:color .2s}
+.section-label{display:inline-block;font-family:var(--font-body);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);background:rgba(20,184,166,.1);padding:6px 16px;border-radius:100px;margin-bottom:1rem}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--text-dark);margin-bottom:1rem}
+.section-subtitle{font-size:1.05rem;color:var(--text-mid);max-width:560px;margin:0 auto 3rem;font-weight:300}
+/* NAVBAR */
+.navbar-c{position:fixed;top:0;left:0;right:0;z-index:999;padding:1.25rem 0;transition:all .4s ease}
+.navbar-c.solid{background:rgba(255,255,255,.97);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,.08);padding:.75rem 0}
+.nav-lnk{font-size:.92rem;font-weight:500;color:white;padding:.4rem .9rem;display:inline-block;position:relative;transition:color .2s}
+.nav-lnk::after{content:'';position:absolute;bottom:-2px;left:.9rem;right:.9rem;height:2px;background:var(--teal);border-radius:2px;transform:scaleX(0);transition:transform .25s}
+.nav-lnk:hover::after{transform:scaleX(1)}
+.navbar-c.solid .nav-lnk{color:var(--text-dark)}
+.nbrand{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:white}
+.nbrand span{color:#5eead4}
+.navbar-c.solid .nbrand{color:var(--text-dark)}
+.btn-login{background:linear-gradient(135deg,var(--primary),var(--teal));color:white!important;padding:.45rem 1.4rem;border-radius:100px;font-weight:600;box-shadow:0 4px 14px rgba(10,126,164,.3);transition:all .3s}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(10,126,164,.4);color:white}
+/* HERO */
+.hero-s{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,#0a1628 0%,#0a3d52 45%,#0d6a8a 100%)}
+.hero-bg{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(20,184,166,.15) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(10,126,164,.2) 0%,transparent 40%),radial-gradient(circle at 60% 80%,rgba(34,197,94,.08) 0%,transparent 40%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.3);color:#5eead4;padding:8px 18px;border-radius:100px;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.5rem}
+.dot{width:7px;height:7px;background:#14b8a6;border-radius:50%;animation:pdot 2s infinite}
+@keyframes pdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero-title{font-size:clamp(2.4rem,5vw,4rem);color:white;line-height:1.15;margin-bottom:1.5rem}
+.hero-title .hl{color:#5eead4;display:block}
+.hero-sub{font-size:1.1rem;color:rgba(255,255,255,.72);max-width:500px;margin-bottom:2.5rem;font-weight:300}
+.btn-hp{background:linear-gradient(135deg,var(--teal),#0ea5e9);color:white;border:none;padding:.85rem 2rem;border-radius:100px;font-weight:600;font-size:1rem;transition:all .3s;box-shadow:0 8px 24px rgba(14,165,233,.35);display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none}
+.btn-hp:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(14,165,233,.45);color:white}
+.btn-hs{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:white;padding:.85rem 2rem;border-radius:100px;font-weight:500;font-size:1rem;transition:all .3s;display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none}
+.btn-hs:hover{background:rgba(255,255,255,.16);color:white}
+.hero-stats{display:flex;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
+.hstat .number{font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:white;line-height:1}
+.hstat .label{font-size:.82rem;color:rgba(255,255,255,.55);margin-top:3px}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);border-radius:24px;padding:2rem;position:relative;overflow:hidden}
+.fc{position:absolute;background:white;border-radius:14px;padding:1rem 1.4rem;box-shadow:0 12px 36px rgba(0,0,0,.15)}
+.fc-avail{bottom:-10px;left:-20px}
+.fc-pts{top:40px;right:-20px}
+.adot{width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block;margin-right:6px;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+/* ABOUT */
+.about-img{background:linear-gradient(135deg,var(--primary-light),rgba(20,184,166,.1));border-radius:24px;width:100%;height:400px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.about-acc{position:absolute;bottom:-24px;right:-24px;background:var(--primary);color:white;border-radius:16px;padding:1.5rem;min-width:160px;text-align:center;box-shadow:var(--shadow-md)}
+.chk-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:1rem}
+.chk-ico{width:28px;height:28px;background:rgba(20,184,166,.12);color:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0;margin-top:2px}
+/* SERVICE CARD */
+.svc-card{background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;height:100%;transition:all .35s;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--primary),var(--teal));opacity:0;transition:opacity .35s;z-index:0}
+.svc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+.svc-card:hover::before{opacity:1}
+.svc-card:hover .sico,.svc-card:hover h5,.svc-card:hover p,.svc-card:hover .slnk{color:white!important}
+.svc-card:hover .sico{background:rgba(255,255,255,.18)!important}
+.svc-card>*{position:relative;z-index:1}
+.sico{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.25rem;transition:all .35s}
+/* DOCTOR CARD */
+.doc-card{background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .35s}
+.doc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.doc-img{height:240px;background:linear-gradient(135deg,var(--primary-light),rgba(20,184,166,.15));display:flex;align-items:center;justify-content:center;position:relative}
+.doc-av{width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.8rem;color:white;font-family:var(--font-display);font-weight:700}
+.doc-badge{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:white;color:var(--primary);font-size:.78rem;font-weight:600;padding:5px 14px;border-radius:100px;white-space:nowrap}
+.doc-info{padding:1.5rem}
+/* STATS */
+.stats-s{padding:5rem 0;background:linear-gradient(135deg,#0a1628 0%,#0a3d52 60%,#0d6a8a 100%);position:relative;overflow:hidden}
+.stats-s::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 25% 50%,rgba(20,184,166,.12) 0%,transparent 50%)}
+.stat-c{text-align:center;padding:2rem 1rem;position:relative;z-index:1}
+.stat-num{font-family:var(--font-display);font-size:clamp(2.5rem,4vw,3.5rem);font-weight:700;color:white;line-height:1;margin-bottom:.5rem}
+.stat-num span{color:#5eead4}
+.stat-ico{width:60px;height:60px;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.25);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#5eead4;margin:0 auto 1.25rem}
+/* CTA */
+.cta-s{padding:6rem 0;background:linear-gradient(135deg,var(--teal-dark),var(--primary-dark));position:relative;overflow:hidden}
+.cta-s::before{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.04);top:-200px;right:-100px}
+.btn-cw{background:white;color:var(--primary-dark);border:none;padding:.85rem 2.2rem;border-radius:100px;font-weight:700;font-size:1rem;transition:all .3s;cursor:pointer;text-decoration:none;display:inline-block}
+.btn-cw:hover{transform:translateY(-2px);color:var(--primary-dark)}
+.btn-co{background:transparent;border:2px solid rgba(255,255,255,.5);color:white;padding:.85rem 2.2rem;border-radius:100px;font-weight:600;font-size:1rem;transition:all .3s;display:inline-block;text-decoration:none}
+.btn-co:hover{background:rgba(255,255,255,.12);border-color:white;color:white}
+/* CONTACT */
+.form-cc{border:1.5px solid var(--border);border-radius:8px;padding:.75rem 1rem;font-family:var(--font-body);transition:all .25s;background:var(--bg-light);font-size:.95rem;outline:none;width:100%}
+.form-cc:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(10,126,164,.12);background:white}
+/* LOGIN */
+.login-pg{min-height:100vh;display:flex;align-items:stretch}
+.login-l{background:linear-gradient(135deg,#0a1628 0%,#0a3d52 50%,#0d6a8a 100%);padding:4rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.login-l::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 30% 40%,rgba(20,184,166,.2) 0%,transparent 50%)}
+.login-r{background:white;padding:4rem;display:flex;flex-direction:column;justify-content:center}
+.role-opt{border:1.5px solid var(--border);border-radius:8px;padding:.5rem .3rem;text-align:center;cursor:pointer;transition:all .2s;font-size:.78rem;font-weight:500;color:var(--text-mid)}
+.role-opt:hover{border-color:var(--primary);color:var(--primary)}
+.role-opt.sel{border-color:var(--primary);background:var(--primary-light);color:var(--primary);font-weight:600}
+.role-opt i{display:block;font-size:1.2rem;margin-bottom:3px}
+/* FOOTER */
+.footer-s{background:#0a1628;color:rgba(255,255,255,.75);padding:5rem 0 2rem}
+.fbrand{font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:white;margin-bottom:1rem}
+.fbrand span{color:#5eead4}
+.ftitle{font-family:var(--font-body);font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:1.25rem}
+.flnk{display:block;font-size:.9rem;color:rgba(255,255,255,.65);padding:4px 0;transition:color .2s}
+.flnk:hover{color:#5eead4}
+.fsoc{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;color:rgba(255,255,255,.6);transition:all .2s;margin-right:6px}
+.fsoc:hover{background:var(--teal);color:white;border-color:var(--teal)}
+/* PAGES */
+.pg{display:none}.pg.active{display:block}
+.scroll-top-btn{position:fixed;bottom:2rem;right:2rem;width:48px;height:48px;background:var(--primary);color:white;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;z-index:1000;box-shadow:var(--shadow-md);transition:all .3s;opacity:0;pointer-events:none}
+.scroll-top-btn.vis{opacity:1;pointer-events:all}
+.scroll-top-btn:hover{background:var(--primary-dark);transform:translateY(-3px)}
+/* PAGE NAV */
+.pg-nav{position:fixed;top:0;left:0;right:0;z-index:999;background:transparent;transition:all .4s}
+.pg-nav.sol{background:rgba(255,255,255,.97);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,.08)}
+@media(max-width:768px){.fc{display:none}.login-l{display:none}.login-r{padding:2.5rem 2rem}.hero-stats{gap:1rem}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="pg-nav" id="navbar">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between py-2">
+      <a href="#" onclick="showPg('home')" class="nbrand" style="text-decoration:none"><i class="bi bi-heart-pulse-fill me-2" style="color:#5eead4"></i>MediCare<span>Plus</span></a>
+      <div class="d-none d-lg-flex align-items-center gap-1">
+        <a href="#" onclick="showPg('home')" class="nav-lnk">Home</a>
+        <a href="#" onclick="showPg('about')" class="nav-lnk">About</a>
+        <a href="#" onclick="showPg('services')" class="nav-lnk">Services</a>
+        <a href="#" onclick="showPg('doctors')" class="nav-lnk">Doctors</a>
+        <a href="#" onclick="showPg('contact')" class="nav-lnk">Contact</a>
+        <a href="#" onclick="showPg('login')" class="btn-login ms-3" style="text-decoration:none"><i class="bi bi-person-fill me-1"></i>Login</a>
+      </div>
+      <button class="d-lg-none" onclick="document.getElementById('mm').classList.toggle('d-none')" style="background:none;border:none;color:white;font-size:1.5rem" id="mbtn"><i class="bi bi-list"></i></button>
+    </div>
+    <div id="mm" class="d-none d-lg-none pb-3" style="background:white;border-radius:14px;padding:1rem;margin-top:.5rem;box-shadow:0 8px 32px rgba(0,0,0,.12)">
+      <a href="#" onclick="showPg('home');closeMM()" class="d-block px-3 py-2" style="color:var(--text-dark);font-weight:500">Home</a>
+      <a href="#" onclick="showPg('about');closeMM()" class="d-block px-3 py-2" style="color:var(--text-dark);font-weight:500">About</a>
+      <a href="#" onclick="showPg('services');closeMM()" class="d-block px-3 py-2" style="color:var(--text-dark);font-weight:500">Services</a>
+      <a href="#" onclick="showPg('doctors');closeMM()" class="d-block px-3 py-2" style="color:var(--text-dark);font-weight:500">Doctors</a>
+      <a href="#" onclick="showPg('contact');closeMM()" class="d-block px-3 py-2" style="color:var(--text-dark);font-weight:500">Contact</a>
+      <a href="#" onclick="showPg('login');closeMM()" class="d-block mx-3 mt-2 text-center py-2 text-white rounded-pill fw-bold" style="background:linear-gradient(135deg,var(--primary),var(--teal))">Login</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============== HOME ============== -->
+<div id="pg-home" class="pg active">
+  <!-- HERO -->
+  <section class="hero-s">
+    <div class="hero-bg"></div><div class="hero-grid"></div>
+    <div class="container position-relative" style="z-index:1;padding-top:7rem;padding-bottom:4rem">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <div class="hero-badge"><span class="dot"></span>World-Class Healthcare Facility</div>
+          <h1 class="hero-title" data-aos="fade-up">Your Health,<span class="hl">Our Sacred Mission</span></h1>
+          <p class="hero-sub" data-aos="fade-up" data-aos-delay="100">Experience personalized, evidence-based medicine delivered by 200+ specialist physicians in our state-of-the-art facility. Because every life is extraordinary.</p>
+          <div class="d-flex gap-3 flex-wrap" data-aos="fade-up" data-aos-delay="200">
+            <a href="#" onclick="showPg('contact')" class="btn-hp"><i class="bi bi-calendar-heart-fill"></i>Book Appointment</a>
+            <a href="#" onclick="showPg('services')" class="btn-hs"><i class="bi bi-play-circle"></i>Our Services</a>
+          </div>
+          <div class="hero-stats" data-aos="fade-up" data-aos-delay="300">
+            <div class="hstat"><div class="number">50K+</div><div class="label">Patients Served</div></div>
+            <div class="hstat"><div class="number">200+</div><div class="label">Specialists</div></div>
+            <div class="hstat"><div class="number">99%</div><div class="label">Satisfaction</div></div>
+            <div class="hstat"><div class="number">24/7</div><div class="label">Emergency</div></div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+          <div class="hero-card">
+            <div style="width:100%;height:380px;border-radius:16px;background:linear-gradient(135deg,rgba(20,184,166,.15),rgba(10,126,164,.25));display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative">
+              <svg viewBox="0 0 400 380" style="width:80%;height:80%">
+                <rect x="80" y="120" width="240" height="220" rx="8" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+                <rect x="178" y="50" width="44" height="120" rx="6" fill="rgba(20,184,166,.8)"/>
+                <rect x="138" y="80" width="124" height="44" rx="6" fill="rgba(20,184,166,.8)"/>
+                <rect x="140" y="160" width="30" height="28" rx="4" fill="rgba(255,255,255,.18)"/><rect x="200" y="160" width="30" height="28" rx="4" fill="rgba(255,255,255,.18)"/><rect x="260" y="160" width="30" height="28" rx="4" fill="rgba(255,255,255,.18)"/>
+                <rect x="140" y="210" width="30" height="28" rx="4" fill="rgba(255,255,255,.18)"/><rect x="200" y="210" width="30" height="28" rx="4" fill="rgba(255,255,255,.18)"/><rect x="260" y="210" width="30" height="28" rx="4" fill="rgba(255,255,255,.18)"/>
+                <rect x="180" y="282" width="40" height="58" rx="4" fill="rgba(20,184,166,.6)"/>
+                <rect x="40" y="338" width="320" height="4" rx="2" fill="rgba(255,255,255,.15)"/>
+                <circle cx="340" cy="100" r="40" fill="none" stroke="rgba(20,184,166,.3)" stroke-width="1.5"/>
+                <polyline points="50,355 80,355 95,330 110,370 125,340 140,355 160,355" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="fc fc-avail">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span class="adot"></span><span style="font-size:.78rem;font-weight:700;color:var(--text-dark)">Doctors Available</span></div>
+              <div style="font-size:.75rem;color:var(--text-light)">24/7 Emergency Response</div>
+            </div>
+            <div class="fc fc-pts">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--teal));display:flex;align-items:center;justify-content:center;color:white"><i class="bi bi-person-heart"></i></div>
+                <div><div style="font-size:1rem;font-weight:700;color:var(--text-dark)">50K+</div><div style="font-size:.72rem;color:var(--text-light)">Happy Patients</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT PREVIEW -->
+  <section style="padding:6rem 0">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-5" data-aos="fade-right">
+          <div style="position:relative">
+            <div class="about-img">
+              <svg viewBox="0 0 320 320" style="width:72%">
+                <circle cx="160" cy="160" r="120" fill="rgba(10,126,164,.08)" stroke="rgba(10,126,164,.15)" stroke-width="1.5"/>
+                <circle cx="160" cy="160" r="90" fill="rgba(20,184,166,.08)" stroke="rgba(20,184,166,.2)" stroke-width="1.5"/>
+                <circle cx="160" cy="160" r="60" fill="rgba(10,126,164,.1)"/>
+                <circle cx="160" cy="130" r="28" fill="rgba(10,126,164,.6)"/>
+                <rect x="130" y="168" width="60" height="50" rx="10" fill="rgba(10,126,164,.5)"/>
+                <path d="M148,178 Q140,195 148,205 Q158,215 168,205 Q176,195 168,178" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="168" cy="207" r="6" fill="rgba(255,255,255,.7)"/>
+                <rect x="20" y="60" width="48" height="48" rx="12" fill="rgba(20,184,166,.6)"/>
+                <text x="44" y="91" text-anchor="middle" font-size="20" fill="white">♥</text>
+                <rect x="252" y="130" width="48" height="48" rx="12" fill="rgba(10,126,164,.6)"/>
+                <text x="276" y="161" text-anchor="middle" font-size="18" fill="white">✚</text>
+              </svg>
+            </div>
+            <div class="about-acc"><div style="font-family:var(--font-display);font-size:2rem;font-weight:700;line-height:1">25+</div><div style="font-size:.82rem;opacity:.85;margin-top:4px">Years of Excellence</div></div>
+          </div>
+        </div>
+        <div class="col-lg-7" data-aos="fade-left" data-aos-delay="100">
+          <div class="ps-lg-4">
+            <span class="section-label">About MediCare Plus</span>
+            <h2 class="section-title">Pioneering Healthcare<br>Since 1999</h2>
+            <p style="color:var(--text-mid);margin-bottom:1.5rem;line-height:1.8">MediCare Plus is a leading private hospital dedicated to providing exceptional healthcare to every patient. With over 25 years of clinical excellence, we combine advanced medical technology with a deeply human approach to healing.</p>
+            <div class="chk-item"><div class="chk-ico"><i class="bi bi-check2"></i></div><span style="color:var(--text-mid);font-size:.95rem">JCI-accredited hospital meeting international standards</span></div>
+            <div class="chk-item"><div class="chk-ico"><i class="bi bi-check2"></i></div><span style="color:var(--text-mid);font-size:.95rem">200+ board-certified specialists across 30 departments</span></div>
+            <div class="chk-item"><div class="chk-ico"><i class="bi bi-check2"></i></div><span style="color:var(--text-mid);font-size:.95rem">State-of-the-art diagnostic imaging and surgical suites</span></div>
+            <div class="chk-item"><div class="chk-ico"><i class="bi bi-check2"></i></div><span style="color:var(--text-mid);font-size:.95rem">Compassionate care with patient-centered outcomes</span></div>
+            <div class="d-flex gap-3 mt-4 flex-wrap">
+              <a href="#" onclick="showPg('about')" style="background:var(--primary);color:white;padding:.75rem 1.75rem;border-radius:100px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .2s" onmouseover="this.style.background='var(--primary-dark)'" onmouseout="this.style.background='var(--primary)'">Learn More <i class="bi bi-arrow-right"></i></a>
+              <a href="tel:+15551234567" style="border:1.5px solid var(--border);color:var(--text-dark);padding:.75rem 1.75rem;border-radius:100px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:6px"><i class="bi bi-telephone-fill" style="color:var(--teal)"></i>+1 (555) 123-4567</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section style="padding:6rem 0;background:var(--bg-light)">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-label">What We Offer</span>
+        <h2 class="section-title">Comprehensive Medical Services</h2>
+        <p class="section-subtitle">From preventive screenings to complex surgeries, we provide the full spectrum of medical care under one roof.</p>
+      </div>
+      <div class="row g-4" id="svcGrid"></div>
+      <div class="text-center mt-5"><a href="#" onclick="showPg('services')" style="border:2px solid var(--primary);color:var(--primary);padding:.85rem 2.5rem;border-radius:100px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .2s" onmouseover="this.style.background='var(--primary)';this.style.color='white'" onmouseout="this.style.background='';this.style.color='var(--primary)'">View All Services <i class="bi bi-arrow-right"></i></a></div>
+    </div>
+  </section>
+
+  <!-- DOCTORS -->
+  <section style="padding:6rem 0">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-label">Our Team</span>
+        <h2 class="section-title">Meet Our Distinguished Physicians</h2>
+        <p class="section-subtitle">Our internationally trained specialists bring decades of expertise and genuine compassion to every patient encounter.</p>
+      </div>
+      <div class="row g-4" id="docGrid"></div>
+      <div class="text-center mt-5"><a href="#" onclick="showPg('doctors')" style="border:2px solid var(--primary);color:var(--primary);padding:.85rem 2.5rem;border-radius:100px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .2s" onmouseover="this.style.background='var(--primary)';this.style.color='white'" onmouseout="this.style.background='';this.style.color='var(--primary)'">View All Doctors <i class="bi bi-arrow-right"></i></a></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-s" id="statsSection">
+    <div class="container position-relative" style="z-index:1">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-label" style="background:rgba(20,184,166,.15);color:#5eead4">By The Numbers</span>
+        <h2 class="section-title" style="color:white">Our Impact in Numbers</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6" data-aos="fade-up"><div class="stat-c"><div class="stat-ico"><i class="bi bi-person-fill"></i></div><div class="stat-num"><span id="n1">0</span><span>+</span></div><div style="font-size:.95rem;color:rgba(255,255,255,.65)">Patients Treated</div></div></div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="80"><div class="stat-c"><div class="stat-ico"><i class="bi bi-people-fill"></i></div><div class="stat-num"><span id="n2">0</span><span>+</span></div><div style="font-size:.95rem;color:rgba(255,255,255,.65)">Specialist Doctors</div></div></div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="160"><div class="stat-c"><div class="stat-ico"><i class="bi bi-building-fill-cross"></i></div><div class="stat-num"><span id="n3">0</span><span></span></div><div style="font-size:.95rem;color:rgba(255,255,255,.65)">Hospital Rooms</div></div></div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="240"><div class="stat-c"><div class="stat-ico"><i class="bi bi-award-fill"></i></div><div class="stat-num"><span id="n4">0</span><span> yrs</span></div><div style="font-size:.95rem;color:rgba(255,255,255,.65)">Years of Excellence</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section style="padding:6rem 0;background:var(--bg-light)">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up"><span class="section-label">Why MediCare Plus</span><h2 class="section-title">Healthcare Excellence Redefined</h2></div>
+      <div class="row g-4" id="whyGrid"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-s">
+    <div class="container position-relative" style="z-index:1">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center" data-aos="fade-up">
+          <span class="section-label" style="background:rgba(255,255,255,.15);color:white"><i class="bi bi-calendar-check me-1"></i>Ready to Get Started?</span>
+          <h2 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);color:white;margin-bottom:1.25rem">Take the First Step<br>Toward Better Health</h2>
+          <p style="color:rgba(255,255,255,.75);font-size:1.05rem;margin:0 auto 2.5rem;max-width:500px;font-weight:300">Book an appointment with one of our specialists today. Our care team is ready to help you on your wellness journey.</p>
+          <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="#" onclick="showPg('contact')" class="btn-cw"><i class="bi bi-calendar-heart-fill me-2"></i>Book Appointment</a>
+            <a href="#" onclick="showPg('login')" class="btn-co"><i class="bi bi-person-fill me-2"></i>Patient Portal</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============== ABOUT ============== -->
+<div id="pg-about" class="pg">
+  <section style="padding:10rem 0 5rem;background:linear-gradient(135deg,#0a1628 0%,#0a3d52 60%,#0d6a8a 100%);position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background-image:radial-gradient(circle at 30% 50%,rgba(20,184,166,.15) 0%,transparent 50%)"></div>
+    <div class="container position-relative text-center" style="z-index:1">
+      <span class="section-label" style="background:rgba(20,184,166,.15);color:#5eead4">Our Story</span>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2.2rem,4.5vw,3.5rem);color:white;margin-bottom:1.25rem">25 Years of Healing,<br>One Patient at a Time</h1>
+      <p style="color:rgba(255,255,255,.7);font-size:1.1rem;font-weight:300;max-width:560px;margin:0 auto">From a 50-bed community hospital to a world-class tertiary care center — our journey is defined by compassion, excellence, and unwavering commitment.</p>
+    </div>
+  </section>
+  <section style="padding:6rem 0">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4" data-aos="fade-up"><div style="background:var(--bg-light);border-radius:20px;padding:2.5rem;border:1px solid var(--border);height:100%"><div style="width:56px;height:56px;background:var(--primary-light);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--primary);margin-bottom:1.5rem"><i class="bi bi-bullseye"></i></div><h3 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:.8rem">Our Mission</h3><p style="color:var(--text-mid);line-height:1.8;font-size:.95rem;margin:0">To provide every patient with safe, effective, compassionate care that meets the highest international standards while advancing medicine through research and education.</p></div></div>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100"><div style="background:var(--bg-light);border-radius:20px;padding:2.5rem;border:1px solid var(--border);height:100%"><div style="width:56px;height:56px;background:rgba(20,184,166,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--teal);margin-bottom:1.5rem"><i class="bi bi-eye-fill"></i></div><h3 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:.8rem">Our Vision</h3><p style="color:var(--text-mid);line-height:1.8;font-size:.95rem;margin:0">To be the region's most trusted healthcare institution, recognized globally for clinical excellence, innovation, and transformative patient experiences.</p></div></div>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200"><div style="background:var(--bg-light);border-radius:20px;padding:2.5rem;border:1px solid var(--border);height:100%"><div style="width:56px;height:56px;background:rgba(245,158,11,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#f59e0b;margin-bottom:1.5rem"><i class="bi bi-trophy-fill"></i></div><h3 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:.8rem">Our Promise</h3><p style="color:var(--text-mid);line-height:1.8;font-size:.95rem;margin:0">Every patient deserves timely, personalized care. We promise transparency, respect, and our best clinical judgment in every encounter, every single time.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section style="padding:5rem 0;background:var(--bg-light)">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up"><span class="section-label">What Drives Us</span><h2 class="section-title">Our Core Values</h2></div>
+      <div class="row g-4" id="valGrid"></div>
+    </div>
+  </section>
+  <section style="padding:4rem 0">
+    <div class="container">
+      <div class="text-center mb-4"><p style="font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-light)">Accredited & Certified By</p></div>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <div style="padding:.75rem 1.75rem;background:white;border-radius:100px;border:1px solid var(--border);font-size:.9rem;font-weight:600;color:var(--text-mid)"><i class="bi bi-patch-check-fill me-2" style="color:var(--teal)"></i>JCI Accredited</div>
+        <div style="padding:.75rem 1.75rem;background:white;border-radius:100px;border:1px solid var(--border);font-size:.9rem;font-weight:600;color:var(--text-mid)"><i class="bi bi-patch-check-fill me-2" style="color:var(--teal)"></i>ISO 9001:2015</div>
+        <div style="padding:.75rem 1.75rem;background:white;border-radius:100px;border:1px solid var(--border);font-size:.9rem;font-weight:600;color:var(--text-mid)"><i class="bi bi-patch-check-fill me-2" style="color:var(--teal)"></i>NABH Certified</div>
+        <div style="padding:.75rem 1.75rem;background:white;border-radius:100px;border:1px solid var(--border);font-size:.9rem;font-weight:600;color:var(--text-mid)"><i class="bi bi-patch-check-fill me-2" style="color:var(--teal)"></i>WHO Partner</div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-s"><div class="container position-relative" style="z-index:1"><div class="row justify-content-center"><div class="col-lg-7 text-center" data-aos="fade-up"><h2 style="font-family:var(--font-display);color:white;margin-bottom:1rem;font-size:clamp(1.8rem,3.5vw,2.5rem)">Join the MediCare Plus Family</h2><p style="color:rgba(255,255,255,.7);margin-bottom:2rem;font-weight:300">Experience world-class healthcare where compassion meets innovation.</p><div class="d-flex gap-3 justify-content-center flex-wrap"><a href="#" onclick="showPg('contact')" class="btn-cw">Book Appointment</a><a href="#" onclick="showPg('doctors')" class="btn-co">Meet Our Doctors</a></div></div></div></div></section>
+</div>
+
+<!-- ============== SERVICES ============== -->
+<div id="pg-services" class="pg">
+  <section style="padding:10rem 0 5rem;background:linear-gradient(135deg,#0f2942 0%,#0a3d52 60%,#0d8a7a 100%)">
+    <div class="container text-center">
+      <span class="section-label" style="background:rgba(20,184,166,.15);color:#5eead4">What We Offer</span>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2.2rem,4.5vw,3.5rem);color:white;margin-bottom:1.25rem">World-Class Medical Services</h1>
+      <p style="color:rgba(255,255,255,.7);font-size:1.1rem;font-weight:300;max-width:560px;margin:0 auto">30 clinical departments. 200+ specialists. One comprehensive destination for all your healthcare needs.</p>
+    </div>
+  </section>
+  <section style="padding:6rem 0;background:var(--bg-light)"><div class="container"><div class="row g-4" id="svcFullGrid"></div></div></section>
+  <section style="padding:4rem 0;background:linear-gradient(135deg,#e74c3c,#c0392b)">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-lg-8"><div class="d-flex align-items-center gap-3"><div style="width:60px;height:60px;background:rgba(255,255,255,.15);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:white;flex-shrink:0"><i class="bi bi-bandaid-fill"></i></div><div><h3 style="font-family:var(--font-display);color:white;margin-bottom:.25rem;font-size:1.4rem">24/7 Emergency Services</h3><p style="color:rgba(255,255,255,.8);margin:0">Level I Trauma Center with immediate specialist access. Our ER never closes.</p></div></div></div>
+        <div class="col-lg-4 text-lg-end"><a href="tel:911" style="background:white;color:#e74c3c;padding:.9rem 2rem;border-radius:100px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:8px;text-decoration:none"><i class="bi bi-telephone-fill"></i>Emergency: 911</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-s"><div class="container position-relative" style="z-index:1"><div class="row justify-content-center"><div class="col-lg-7 text-center" data-aos="fade-up"><h2 style="font-family:var(--font-display);color:white;margin-bottom:1rem;font-size:clamp(1.8rem,3.5vw,2.5rem)">Not Sure Which Specialist?</h2><p style="color:rgba(255,255,255,.75);margin-bottom:2rem;font-weight:300">Our care coordinators will guide you to the right specialist.</p><a href="#" onclick="showPg('contact')" class="btn-cw">Contact Our Care Team</a></div></div></div></section>
+</div>
+
+<!-- ============== DOCTORS ============== -->
+<div id="pg-doctors" class="pg">
+  <section style="padding:10rem 0 5rem;background:linear-gradient(135deg,#1a0a28 0%,#2a1052 60%,#0a3d88 100%)">
+    <div class="container text-center">
+      <span class="section-label" style="background:rgba(139,92,246,.2);color:#c4b5fd">Our Specialists</span>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2.2rem,4.5vw,3.5rem);color:white;margin-bottom:1.25rem">Meet Our World-Class Medical Team</h1>
+      <p style="color:rgba(255,255,255,.7);font-size:1.1rem;font-weight:300;max-width:560px;margin:0 auto">200+ board-certified specialists committed to delivering personalized, evidence-based care.</p>
+    </div>
+  </section>
+  <section style="padding:3rem 0 0;background:var(--bg-light)">
+    <div class="container">
+      <div class="row justify-content-center g-3 mb-4">
+        <div class="col-lg-5"><div style="position:relative"><i class="bi bi-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--text-light)"></i><input id="dSearch" type="text" placeholder="Search doctors…" class="form-cc" style="padding-left:2.8rem" oninput="filterDocs(this.value)"></div></div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 justify-content-center" id="deptBtns"></div>
+    </div>
+  </section>
+  <section style="padding:3rem 0 6rem;background:var(--bg-light)"><div class="container"><div class="row g-4" id="docFullGrid"></div></div></section>
+</div>
+
+<!-- ============== CONTACT ============== -->
+<div id="pg-contact" class="pg">
+  <section style="padding:10rem 0 5rem;background:linear-gradient(135deg,#0a2818 0%,#0a4a2a 60%,#0a7a5a 100%)">
+    <div class="container text-center">
+      <span class="section-label" style="background:rgba(20,184,166,.2);color:#5eead4">Get In Touch</span>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2.2rem,4.5vw,3.5rem);color:white;margin-bottom:1.25rem">We're Here to Help</h1>
+      <p style="color:rgba(255,255,255,.7);font-size:1.1rem;font-weight:300;max-width:500px;margin:0 auto">Book an appointment, ask a question, or find the right specialist — our team responds within 2 hours.</p>
+    </div>
+  </section>
+  <section style="padding:3rem 0;background:var(--bg-light)">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6" data-aos="fade-up"><div class="hov-card"><div style="width:56px;height:56px;background:rgba(10,126,164,.12);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--primary);margin:0 auto 1rem"><i class="bi bi-telephone-fill"></i></div><h5 style="font-size:1rem;margin-bottom:.6rem;text-align:center">Call Us</h5><p style="font-size:.86rem;color:var(--text-mid);margin:2px 0;text-align:center">+1 (555) 123-4567</p><p style="font-size:.86rem;color:var(--text-mid);margin:2px 0;text-align:center">Emergency: 911</p></div></div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="80"><div class="hov-card"><div style="width:56px;height:56px;background:rgba(20,184,166,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--teal);margin:0 auto 1rem"><i class="bi bi-envelope-fill"></i></div><h5 style="font-size:1rem;margin-bottom:.6rem;text-align:center">Email Us</h5><p style="font-size:.86rem;color:var(--text-mid);margin:2px 0;text-align:center">info@medicareplus.com</p><p style="font-size:.86rem;color:var(--text-mid);margin:2px 0;text-align:center">appointments@…</p></div></div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="160"><div class="hov-card"><div style="width:56px;height:56px;background:rgba(245,158,11,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#f59e0b;margin:0 auto 1rem"><i class="bi bi-geo-alt-fill"></i></div><h5 style="font-size:1rem;margin-bottom:.6rem;text-align:center">Visit Us</h5><p style="font-size:.86rem;color:var(--text-mid);margin:2px 0;text-align:center">123 Medical Center Drive</p><p style="font-size:.86rem;color:var(--text-mid);margin:2px 0;text-align:center">Healthcare City, HC 10001</p></div></div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="240"><div class="hov-card"><div style="width:56px;height:56px;background:rgba(34,197,94,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#22c55e;margin:0 auto 1rem"><i class="bi bi-clock-fill"></i></div><h5 style="font-size:1rem;margin-bottom:.6rem;text-align:center">Hours</h5><p style="font-size:.86rem;color:var(--text-mid);margin:2px 0;text-align:center">Mon–Sat: 8am–6pm</p><p style="font-size:.86rem;color:var(--text-mid);margin:2px 0;text-align:center">Emergency: 24/7</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section style="padding:4rem 0 6rem">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-4" data-aos="fade-right">
+          <div style="background:linear-gradient(135deg,var(--primary),var(--teal));border-radius:var(--radius);padding:2.5rem;color:white">
+            <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:.5rem">Appointment Booking</h3>
+            <p style="color:rgba(255,255,255,.75);font-size:.9rem;margin-bottom:2rem;font-weight:300">Fill out the form and our coordinator will contact you within 2 business hours.</p>
+            <div style="display:flex;gap:1rem;margin-bottom:1.5rem"><div style="width:44px;height:44px;background:rgba(255,255,255,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0"><i class="bi bi-telephone-fill"></i></div><div><div style="font-size:.78rem;opacity:.65">Main Line</div><div style="font-weight:500">+1 (555) 123-4567</div></div></div>
+            <div style="display:flex;gap:1rem;margin-bottom:1.5rem"><div style="width:44px;height:44px;background:rgba(255,255,255,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0"><i class="bi bi-envelope-fill"></i></div><div><div style="font-size:.78rem;opacity:.65">Email</div><div style="font-weight:500">appointments@medicareplus.com</div></div></div>
+            <hr style="border-color:rgba(255,255,255,.2)">
+            <a href="tel:911" style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:.85rem 1.25rem;color:white;text-decoration:none;font-weight:700"><i class="bi bi-telephone-fill"></i>Call 911 – Emergency</a>
+          </div>
+        </div>
+        <div class="col-lg-8" data-aos="fade-left" data-aos-delay="100">
+          <div style="background:white;border:1px solid var(--border);border-radius:var(--radius);padding:2.5rem;box-shadow:var(--shadow-sm)">
+            <div id="cFormWrap">
+              <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:.5rem">Book an Appointment</h3>
+              <p style="color:var(--text-mid);margin-bottom:2rem;font-size:.9rem">Fill in your details and we'll get back to you within 2 hours.</p>
+              <div class="row g-3">
+                <div class="col-md-6"><label style="font-size:.88rem;font-weight:600;margin-bottom:.4rem;display:block">Full Name *</label><input id="cf1" type="text" placeholder="John Smith" class="form-cc"></div>
+                <div class="col-md-6"><label style="font-size:.88rem;font-weight:600;margin-bottom:.4rem;display:block">Email *</label><input id="cf2" type="email" placeholder="john@example.com" class="form-cc"></div>
+                <div class="col-md-6"><label style="font-size:.88rem;font-weight:600;margin-bottom:.4rem;display:block">Phone</label><input id="cf3" type="tel" placeholder="+1 (555) 000-0000" class="form-cc"></div>
+                <div class="col-md-6"><label style="font-size:.88rem;font-weight:600;margin-bottom:.4rem;display:block">Department *</label><select id="cf4" class="form-cc"><option value="">Select…</option><option>Cardiology</option><option>Neurology</option><option>Oncology</option><option>Orthopedics</option><option>Pediatrics</option><option>General Medicine</option></select></div>
+                <div class="col-12"><label style="font-size:.88rem;font-weight:600;margin-bottom:.4rem;display:block">Message</label><textarea id="cf5" rows="4" placeholder="Briefly describe your concern…" class="form-cc" style="resize:vertical"></textarea></div>
+                <div class="col-12">
+                  <button onclick="submitForm()" style="background:linear-gradient(135deg,var(--primary),var(--teal));color:white;border:none;padding:.85rem 2.5rem;border-radius:100px;font-weight:600;font-size:1rem;cursor:pointer;transition:all .3s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''"><i class="bi bi-calendar-check-fill me-2"></i>Request Appointment</button>
+                  <p style="font-size:.8rem;color:var(--text-light);margin-top:.75rem;margin-bottom:0"><i class="bi bi-shield-lock-fill me-1" style="color:var(--teal)"></i>Your information is kept strictly confidential.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============== LOGIN ============== -->
+<div id="pg-login" class="pg">
+  <div class="login-pg">
+    <div class="login-l col-lg-5 d-none d-lg-flex flex-column" style="position:relative;z-index:1">
+      <a href="#" onclick="showPg('home')" style="display:flex;align-items:center;gap:10px;margin-bottom:4rem;text-decoration:none"><i class="bi bi-heart-pulse-fill" style="font-size:1.8rem;color:#5eead4"></i><span style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:white">MediCare<span style="color:#5eead4">Plus</span></span></a>
+      <h2 style="font-family:var(--font-display);font-size:2.4rem;color:white;margin-bottom:1.25rem;line-height:1.2">Welcome to the<br>Healthcare Portal</h2>
+      <p style="color:rgba(255,255,255,.65);font-size:1rem;line-height:1.8;margin-bottom:3rem;font-weight:300">Access your personalized dashboard, medical records, appointments, and more — all in one secure place.</p>
+      <div class="d-flex align-items-center gap-3 mb-3"><div style="width:38px;height:38px;background:rgba(20,184,166,.2);border:1px solid rgba(20,184,166,.3);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5eead4;flex-shrink:0"><i class="bi bi-calendar-check-fill"></i></div><span style="color:rgba(255,255,255,.75)">Appointment management</span></div>
+      <div class="d-flex align-items-center gap-3 mb-3"><div style="width:38px;height:38px;background:rgba(20,184,166,.2);border:1px solid rgba(20,184,166,.3);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5eead4;flex-shrink:0"><i class="bi bi-file-medical-fill"></i></div><span style="color:rgba(255,255,255,.75)">Electronic health records</span></div>
+      <div class="d-flex align-items-center gap-3 mb-3"><div style="width:38px;height:38px;background:rgba(20,184,166,.2);border:1px solid rgba(20,184,166,.3);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5eead4;flex-shrink:0"><i class="bi bi-chat-dots-fill"></i></div><span style="color:rgba(255,255,255,.75)">Secure messaging</span></div>
+      <div class="mt-3 p-4" style="background:rgba(255,255,255,.06);border-radius:14px;border:1px solid rgba(255,255,255,.1)"><div class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-shield-check-fill" style="color:#5eead4"></i><span style="color:white;font-weight:600">HIPAA Compliant & Secure</span></div><p style="color:rgba(255,255,255,.55);font-size:.82rem;margin:0">All data is encrypted per international healthcare privacy standards.</p></div>
+    </div>
+    <div class="login-r col-lg-7 col-12">
+      <div style="max-width:420px;width:100%;margin:0 auto">
+        <div class="d-lg-none mb-4"><a href="#" onclick="showPg('home')" style="display:flex;align-items:center;gap:8px;text-decoration:none"><i class="bi bi-heart-pulse-fill" style="color:var(--teal);font-size:1.4rem"></i><span style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--text-dark)">MediCare<span style="color:var(--teal)">Plus</span></span></a></div>
+        <h2 style="font-family:var(--font-display);font-size:1.9rem;margin-bottom:.4rem">Sign In</h2>
+        <p style="color:var(--text-mid);margin-bottom:2rem">Access your dashboard below.</p>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:1.5rem" id="roleGrid"></div>
+        <div id="lErr" style="display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:.75rem 1rem;margin-bottom:1.25rem"><i class="bi bi-exclamation-triangle-fill" style="color:#ef4444;margin-right:6px"></i><span id="lErrMsg" style="color:#dc2626;font-size:.88rem"></span></div>
+        <div style="margin-bottom:1rem">
+          <label style="font-size:.88rem;font-weight:600;margin-bottom:.4rem;display:block">Email Address</label>
+          <div style="position:relative"><i class="bi bi-envelope" style="position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--text-light)"></i><input id="lEmail" type="email" placeholder="your@email.com" class="form-cc" style="padding-left:2.5rem"></div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <div class="d-flex justify-content-between align-items-center mb-1"><label style="font-size:.88rem;font-weight:600;margin:0">Password</label><a href="#" style="font-size:.82rem">Forgot password?</a></div>
+          <div style="position:relative"><i class="bi bi-lock" style="position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--text-light)"></i><input id="lPw" type="password" placeholder="••••••••" class="form-cc" style="padding-left:2.5rem;padding-right:2.5rem"><button onclick="togglePwVis()" style="position:absolute;right:.9rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-light)"><i class="bi bi-eye" id="pwEye"></i></button></div>
+        </div>
+        <button onclick="doLogin()" id="lBtn" style="width:100%;background:linear-gradient(135deg,var(--primary),var(--teal));color:white;border:none;padding:.9rem;border-radius:100px;font-weight:600;font-size:1rem;cursor:pointer;transition:all .3s;box-shadow:0 6px 20px rgba(10,126,164,.3)"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</button>
+        <div style="margin-top:2rem;background:var(--bg-light);border-radius:12px;padding:1.25rem;border:1px solid var(--border)">
+          <p style="font-size:.82rem;font-weight:700;color:var(--text-dark);margin-bottom:.75rem"><i class="bi bi-info-circle me-1" style="color:var(--teal)"></i>Demo Credentials</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px">
+            <div style="font-size:.76rem;color:var(--text-mid)"><span style="font-weight:600;color:var(--primary)">admin:</span> admin@medicare.com / admin123</div>
+            <div style="font-size:.76rem;color:var(--text-mid)"><span style="font-weight:600;color:var(--primary)">doctor:</span> doctor@medicare.com / doctor123</div>
+            <div style="font-size:.76rem;color:var(--text-mid)"><span style="font-weight:600;color:var(--primary)">nurse:</span> nurse@medicare.com / nurse123</div>
+            <div style="font-size:.76rem;color:var(--text-mid)"><span style="font-weight:600;color:var(--primary)">patient:</span> patient@medicare.com / patient123</div>
+          </div>
+        </div>
+        <p style="text-align:center;margin-top:2rem;font-size:.88rem;color:var(--text-light)">Not a patient? <a href="#" onclick="showPg('contact')" style="color:var(--primary);font-weight:600">Book an appointment</a></p>
+        <p style="text-align:center;font-size:.82rem"><a href="#" onclick="showPg('home')" style="color:var(--text-light)"><i class="bi bi-arrow-left me-1"></i>Back to website</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-s" id="siteFooter">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="fbrand"><i class="bi bi-heart-pulse-fill me-2" style="color:#5eead4"></i>MediCare<span>Plus</span></div>
+        <p style="font-size:.9rem;line-height:1.7;color:rgba(255,255,255,.55);max-width:280px">Delivering world-class healthcare with compassion, innovation, and excellence. Your health is our highest calling.</p>
+        <div class="mt-3">
+          <a href="#" class="fsoc"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="fsoc"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="fsoc"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="fsoc"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <p class="ftitle">Quick Links</p>
+        <a href="#" onclick="showPg('home')" class="flnk">Home</a>
+        <a href="#" onclick="showPg('about')" class="flnk">About</a>
+        <a href="#" onclick="showPg('services')" class="flnk">Services</a>
+        <a href="#" onclick="showPg('doctors')" class="flnk">Doctors</a>
+        <a href="#" onclick="showPg('contact')" class="flnk">Contact</a>
+        <a href="#" onclick="showPg('login')" class="flnk">Patient Portal</a>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <p class="ftitle">Services</p>
+        <a href="#" onclick="showPg('services')" class="flnk">Cardiology</a>
+        <a href="#" onclick="showPg('services')" class="flnk">Neurology</a>
+        <a href="#" onclick="showPg('services')" class="flnk">Orthopedics</a>
+        <a href="#" onclick="showPg('services')" class="flnk">Oncology</a>
+        <a href="#" onclick="showPg('services')" class="flnk">Pediatrics</a>
+        <a href="#" onclick="showPg('services')" class="flnk">Emergency</a>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <p class="ftitle">Contact Us</p>
+        <div class="d-flex gap-2 mb-2"><i class="bi bi-geo-alt-fill mt-1" style="color:#5eead4;flex-shrink:0"></i><span style="font-size:.88rem;color:rgba(255,255,255,.6)">123 Medical Center Drive, Healthcare City, HC 10001</span></div>
+        <div class="d-flex gap-2 mb-2"><i class="bi bi-telephone-fill mt-1" style="color:#5eead4;flex-shrink:0"></i><span style="font-size:.88rem;color:rgba(255,255,255,.6)">+1 (555) 123-4567</span></div>
+        <div class="d-flex gap-2 mb-2"><i class="bi bi-envelope-fill mt-1" style="color:#5eead4;flex-shrink:0"></i><span style="font-size:.88rem;color:rgba(255,255,255,.6)">info@medicareplus.com</span></div>
+        <div class="d-flex gap-2 mb-2"><i class="bi bi-clock-fill mt-1" style="color:#5eead4;flex-shrink:0"></i><span style="font-size:.88rem;color:rgba(255,255,255,.6)">Emergency: 24/7 | Outpatient: Mon–Sat 8am–6pm</span></div>
+      </div>
+    </div>
+    <hr style="border-color:rgba(255,255,255,.08);margin:3rem 0 1.5rem">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <p style="font-size:.85rem;color:rgba(255,255,255,.4);margin:0">© 2025 MediCare Plus. All rights reserved.</p>
+      <div class="d-flex gap-3"><a href="#" style="font-size:.85rem;color:rgba(255,255,255,.35)">Privacy Policy</a><a href="#" style="font-size:.85rem;color:rgba(255,255,255,.35)">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top-btn" id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="bi bi-arrow-up"></i></button>
+
+<style>
+.hov-card{background:white;border-radius:16px;padding:2rem;border:1px solid var(--border);height:100%;transition:all .3s;cursor:default}
+.hov-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+// ——— DATA ———
+const SVC=[
+  {icon:'heart-pulse-fill',title:'Cardiology',desc:'Advanced cardiac care with cutting-edge diagnostic and treatment technologies for all heart conditions.',color:'#e74c3c'},
+  {icon:'brain',title:'Neurology',desc:'Comprehensive neurological diagnosis and treatment by world-renowned specialists.',color:'#9b59b6'},
+  {icon:'person-arms-up',title:'Orthopedics',desc:'Expert bone, joint, and muscle care including minimally invasive surgery and rehabilitation.',color:'#e67e22'},
+  {icon:'bandaid-fill',title:'Emergency Care',desc:'24/7 emergency services with rapid response teams and state-of-the-art trauma bays.',color:'#ef4444'},
+  {icon:'flower1',title:'Oncology',desc:'Compassionate cancer care with the latest immunotherapy and precision medicine protocols.',color:'#14b8a6'},
+  {icon:'emoji-smile-fill',title:'Pediatrics',desc:'Dedicated child-friendly care from newborns to adolescents in a warm, welcoming environment.',color:'#3498db'},
+];
+const SVC_FULL=[
+  {category:'Cardiovascular',icon:'heart-pulse-fill',color:'#e74c3c',tags:['Interventional Cardiology','Electrophysiology','Heart Failure','Cardiac Rehab','Echocardiography'],desc:'Comprehensive cardiac care from prevention through complex intervention with 24/7 interventional capability.'},
+  {category:'Neurosciences',icon:'brain',color:'#9b59b6',tags:['Stroke Unit','Neurosurgery','Epilepsy','Memory & Dementia','Spine Surgery'],desc:'Multidisciplinary neuroscience team providing precise diagnosis and advanced treatment for all brain conditions.'},
+  {category:'Oncology',icon:'flower1',color:'#14b8a6',tags:['Medical Oncology','Radiation Oncology','Immunotherapy','Bone Marrow Transplant','Palliative Care'],desc:'Compassionate, evidence-based cancer care with access to clinical trials and precision medicine protocols.'},
+  {category:'Orthopedics',icon:'person-arms-up',color:'#e67e22',tags:['Joint Replacement','Sports Medicine','Spine Surgery','Pediatric Ortho','Trauma Surgery'],desc:'Expert musculoskeletal care from minimally invasive arthroscopy to complex revision joint replacement.'},
+  {category:'Pediatrics',icon:'emoji-smile-fill',color:'#3498db',tags:['Neonatology NICU','Pediatric Surgery','Child Development','Pediatric Cardiology','Vaccination'],desc:'A child-friendly environment where our specialists provide comprehensive care from infants to young adults.'},
+  {category:'Emergency & Trauma',icon:'bandaid-fill',color:'#ef4444',tags:['Level I Trauma Center','Rapid Response','Critical Care ICU','Burns Unit','Emergency Surgery'],desc:'24/7 emergency services with rapid response teams and direct specialist access at any hour.'},
+  {category:'Diagnostics & Imaging',icon:'camera-fill',color:'#0a7ea4',tags:['MRI 3 Tesla','PET-CT Scan','Interventional Radiology','Nuclear Medicine','3D Mammography'],desc:'State-of-the-art imaging with expert radiologists providing rapid, accurate diagnostic reporting.'},
+  {category:"Women's Health",icon:'gender-female',color:'#ec4899',tags:['High-Risk Obstetrics','Gynecologic Oncology','Reproductive Medicine','Fetal Medicine','Pelvic Floor'],desc:"Dedicated women's health services spanning the entire lifecycle from adolescence through menopause and beyond."},
+  {category:'Surgery',icon:'scissors',color:'#8b5cf6',tags:['Robotic Surgery','Laparoscopic Surgery','Bariatric Surgery','Transplant Surgery','Vascular Surgery'],desc:'Minimally invasive and complex surgical procedures by fellowship-trained surgeons in our modern operating theaters.'},
+];
+const DOCS=[
+  {name:'Dr. Sarah Chen',title:'Chief of Cardiology',dept:'Cardiology',exp:'18 yrs',rating:'4.9',color:'#e74c3c',initials:'SC'},
+  {name:'Dr. James Okafor',title:'Head of Neuroscience',dept:'Neurology',exp:'22 yrs',rating:'4.8',color:'#9b59b6',initials:'JO'},
+  {name:'Dr. Priya Sharma',title:'Senior Oncologist',dept:'Oncology',exp:'15 yrs',rating:'4.9',color:'#14b8a6',initials:'PS'},
+  {name:'Dr. Michael Torres',title:'Orthopedic Surgeon',dept:'Orthopedics',exp:'12 yrs',rating:'4.7',color:'#e67e22',initials:'MT'},
+  {name:'Dr. Emily Watson',title:'Pediatric Specialist',dept:'Pediatrics',exp:'10 yrs',rating:'4.9',color:'#3498db',initials:'EW'},
+  {name:'Dr. Ahmed Hassan',title:'Emergency Medicine',dept:'Emergency',exp:'14 yrs',rating:'4.8',color:'#ef4444',initials:'AH'},
+  {name:'Dr. Lisa Park',title:'Interventional Radiologist',dept:'Radiology',exp:'11 yrs',rating:'4.7',color:'#0a7ea4',initials:'LP'},
+  {name:'Dr. Carlos Rivera',title:'General & Bariatric Surgeon',dept:'Surgery',exp:'16 yrs',rating:'4.8',color:'#8b5cf6',initials:'CR'},
+];
+const VALUES=[
+  {icon:'heart-fill',title:'Compassion',desc:'We treat every patient with empathy, dignity, and respect — recognizing the whole person behind every diagnosis.',color:'#e74c3c'},
+  {icon:'shield-check-fill',title:'Integrity',desc:'Transparency and honesty guide every clinical decision, communication, and interaction with patients.',color:'#0a7ea4'},
+  {icon:'stars',title:'Excellence',desc:'We relentlessly pursue the highest clinical standards, embracing evidence-based practices and continuous improvement.',color:'#f59e0b'},
+  {icon:'lightbulb-fill',title:'Innovation',desc:"We invest in breakthrough technologies and research to bring tomorrow's treatments to patients today.",color:'#14b8a6'},
+];
+const WHY=[
+  {icon:'shield-check-fill',title:'JCI Accredited',desc:'International patient safety and quality standards',color:'#14b8a6'},
+  {icon:'cpu-fill',title:'Advanced Technology',desc:'Latest diagnostic and treatment equipment',color:'#0a7ea4'},
+  {icon:'people-fill',title:'Expert Team',desc:'200+ specialists with global training',color:'#9b59b6'},
+  {icon:'clock-fill',title:'24/7 Emergency',desc:'Round-the-clock critical care services',color:'#e74c3c'},
+  {icon:'graph-up-arrow',title:'Proven Outcomes',desc:'Industry-leading patient recovery rates',color:'#f59e0b'},
+  {icon:'heart-fill',title:'Patient-Centered',desc:'Care tailored to individual needs',color:'#22c55e'},
+];
+const DEMO_USERS={
+  'admin@medicare.com':{pass:'admin123',role:'admin'},
+  'doctor@medicare.com':{pass:'doctor123',role:'doctor'},
+  'nurse@medicare.com':{pass:'nurse123',role:'nurse'},
+  'reception@medicare.com':{pass:'reception123',role:'receptionist'},
+  'patient@medicare.com':{pass:'patient123',role:'patient'},
+};
+// INTEGRATION POINT: Update these paths to match your main hospital system routes
+const ROLE_ROUTES={admin:'/admin-dashboard',doctor:'/doctor-dashboard',nurse:'/nurse-dashboard',receptionist:'/receptionist-dashboard',patient:'/patient-dashboard'};
+const ROLES=[{key:'patient',label:'Patient',icon:'person-fill'},{key:'doctor',label:'Doctor',icon:'heart-pulse-fill'},{key:'nurse',label:'Nurse',icon:'bandaid-fill'},{key:'receptionist',label:'Reception',icon:'telephone-fill'},{key:'admin',label:'Admin',icon:'gear-fill'}];
+const DEPTS=['All','Cardiology','Neurology','Oncology','Orthopedics','Pediatrics','Emergency','Radiology','Surgery'];
+
+let curPage='home',selRole='patient',activeDept='All',statsAnimated=false;
+
+// ——— RENDER FUNCTIONS ———
+function mkSvcCard(s,full=false){
+  return`<div class="${full?'col-lg-4':'col-lg-4'} col-md-6" data-aos="fade-up">
+    <div class="svc-card" style="${full?'cursor:pointer':''}">
+      <div class="sico" style="background:${s.color}18;color:${s.color}"><i class="bi bi-${s.icon}"></i></div>
+      <h5 style="margin-bottom:.6rem;font-size:1.1rem">${s.category||s.title}</h5>
+      <p style="font-size:.9rem;color:var(--text-mid);margin-bottom:1rem">${s.desc}</p>
+      ${full?`<div style="display:flex;flex-wrap:wrap;gap:8px">${s.tags.map(t=>`<span style="background:${s.color}12;color:${s.color};font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:100px">${t}</span>`).join('')}</div>`:
+      `<span class="slnk" style="font-size:.88rem;font-weight:600;color:var(--primary)">Learn more <i class="bi bi-arrow-right ms-1"></i></span>`}
+    </div>
+  </div>`;
+}
+function mkDocCard(d,full=false){
+  const bk=`onclick="showPg('contact')"`;
+  return`<div class="col-lg-3 col-md-6" data-aos="fade-up">
+    <div class="doc-card">
+      <div class="doc-img">
+        <div class="doc-av" style="background:linear-gradient(135deg,${d.color},${d.color}aa)">${d.initials}</div>
+        <div class="doc-badge">${d.dept}</div>
+      </div>
+      <div class="doc-info">
+        <h5 style="font-size:1.1rem;margin-bottom:.3rem">${d.name}</h5>
+        <p style="font-size:.84rem;color:var(--text-light);margin-bottom:1rem">${d.title}</p>
+        <div style="display:flex;gap:1rem;font-size:.82rem;color:var(--text-mid)">
+          <span><i class="bi bi-briefcase-fill me-1" style="color:var(--teal)"></i>${d.exp}</span>
+          <span><i class="bi bi-star-fill me-1" style="color:var(--teal)"></i>${d.rating}</span>
+        </div>
+        ${full?`<a href="#" ${bk} style="display:block;text-align:center;margin-top:1rem;padding:.6rem;border-radius:100px;background:linear-gradient(135deg,var(--primary),var(--teal));color:white;font-size:.85rem;font-weight:600;text-decoration:none">Book Appointment</a>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ——— POPULATE GRIDS ———
+function populateAll(){
+  document.getElementById('svcGrid').innerHTML=SVC.map(s=>mkSvcCard(s)).join('');
+  document.getElementById('svcFullGrid').innerHTML=SVC_FULL.map(s=>mkSvcCard(s,true)).join('');
+  document.getElementById('docGrid').innerHTML=DOCS.slice(0,4).map(d=>mkDocCard(d)).join('');
+  document.getElementById('docFullGrid').innerHTML=DOCS.map(d=>mkDocCard(d,true)).join('');
+  document.getElementById('valGrid').innerHTML=VALUES.map((v,i)=>`<div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="${i*80}"><div style="background:white;border-radius:20px;padding:2rem;border:1px solid var(--border);text-align:center;transition:all .3s;cursor:default" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''"><div style="width:64px;height:64px;background:${v.color}15;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:${v.color};margin:0 auto 1.25rem"><i class="bi bi-${v.icon}"></i></div><h4 style="font-size:1.15rem;margin-bottom:.75rem">${v.title}</h4><p style="color:var(--text-mid);font-size:.88rem;line-height:1.7;margin:0">${v.desc}</p></div></div>`).join('');
+  document.getElementById('whyGrid').innerHTML=WHY.map((w,i)=>`<div class="col-lg-2 col-md-4 col-6" data-aos="fade-up" data-aos-delay="${i*60}"><div style="text-align:center;padding:1.75rem 1rem;background:white;border-radius:16px;border:1px solid var(--border);transition:all .3s;cursor:default" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''"><div style="width:52px;height:52px;background:${w.color}18;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:${w.color};margin:0 auto 1rem"><i class="bi bi-${w.icon}"></i></div><h6 style="font-size:.9rem;font-family:var(--font-body);font-weight:700;margin-bottom:.4rem">${w.title}</h6><p style="font-size:.78rem;color:var(--text-light);margin:0;line-height:1.5">${w.desc}</p></div></div>`).join('');
+  // Role grid
+  document.getElementById('roleGrid').innerHTML=ROLES.map(r=>`<div class="role-opt${r.key===selRole?' sel':''}" onclick="selectRole('${r.key}')"><i class="bi bi-${r.icon}"></i>${r.label}</div>`).join('');
+  // Dept filters
+  document.getElementById('deptBtns').innerHTML=DEPTS.map(d=>`<button onclick="filterByDept('${d}')" style="padding:.5rem 1.25rem;border-radius:100px;border:1.5px solid ${activeDept===d?'var(--primary)':'var(--border)'};background:${activeDept===d?'var(--primary)':'white'};color:${activeDept===d?'white':'var(--text-mid)'};font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-body)">${d}</button>`).join('');
+}
+
+// ——— PAGE NAVIGATION ———
+function showPg(page){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pg-'+page).classList.add('active');
+  curPage=page;
+  window.scrollTo({top:0,behavior:'smooth'});
+  const isLogin=page==='login';
+  document.getElementById('siteFooter').style.display=isLogin?'none':'';
+  const nb=document.getElementById('navbar');
+  nb.style.display=isLogin?'none':'';
+  // Solid navbar on non-hero pages
+  if(page!=='home'){nb.classList.add('solid');}else{nb.classList.remove('solid');handleScroll();}
+  AOS.refresh();
+  if(page==='doctors'){renderDocFull(activeDept,'');}
+}
+function closeMM(){document.getElementById('mm').classList.add('d-none');}
+
+// ——— DOCTORS FILTER ———
+let docSearch='';
+function filterByDept(dept){
+  activeDept=dept;
+  document.getElementById('deptBtns').innerHTML=DEPTS.map(d=>`<button onclick="filterByDept('${d}')" style="padding:.5rem 1.25rem;border-radius:100px;border:1.5px solid ${activeDept===d?'var(--primary)':'var(--border)'};background:${activeDept===d?'var(--primary)':'white'};color:${activeDept===d?'white':'var(--text-mid)'};font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-body)">${d}</button>`).join('');
+  renderDocFull(dept,docSearch);
+}
+function filterDocs(s){docSearch=s;renderDocFull(activeDept,s);}
+function renderDocFull(dept,search){
+  const filtered=DOCS.filter(d=>{
+    const ms=!search||d.name.toLowerCase().includes(search.toLowerCase())||d.dept.toLowerCase().includes(search.toLowerCase());
+    const md=dept==='All'||d.dept===dept;
+    return ms&&md;
+  });
+  const g=document.getElementById('docFullGrid');
+  g.innerHTML=filtered.length?filtered.map(d=>mkDocCard(d,true)).join(''):
+    '<div class="col-12 text-center py-5"><i class="bi bi-search" style="font-size:3rem;color:var(--text-light)"></i><p style="color:var(--text-mid);margin-top:1rem">No doctors found matching your search.</p></div>';
+  AOS.refresh();
+}
+
+// ——— LOGIN ———
+function selectRole(r){
+  selRole=r;
+  document.querySelectorAll('.role-opt').forEach(el=>{
+    el.classList.toggle('sel',el.textContent.trim().toLowerCase().includes(r)||el.getAttribute('onclick').includes("'"+r+"'"));
+  });
+  document.getElementById('roleGrid').innerHTML=ROLES.map(ro=>`<div class="role-opt${ro.key===r?' sel':''}" onclick="selectRole('${ro.key}')"><i class="bi bi-${ro.icon}"></i>${ro.label}</div>`).join('');
+}
+function togglePwVis(){
+  const i=document.getElementById('lPw');
+  const e=document.getElementById('pwEye');
+  i.type=i.type==='password'?'text':'password';
+  e.className=i.type==='password'?'bi bi-eye':'bi bi-eye-slash';
+}
+function doLogin(){
+  const email=document.getElementById('lEmail').value.trim().toLowerCase();
+  const pw=document.getElementById('lPw').value;
+  const errBox=document.getElementById('lErr');
+  const errMsg=document.getElementById('lErrMsg');
+  const btn=document.getElementById('lBtn');
+  errBox.style.display='none';
+  btn.innerHTML='<span class="spinner-border spinner-border-sm me-2"></span>Signing in…';
+  btn.disabled=true;
+  setTimeout(()=>{
+    const u=DEMO_USERS[email];
+    if(u&&u.pass===pw){
+      const path=ROLE_ROUTES[u.role]||'/';
+      btn.innerHTML='<i class="bi bi-check2-circle me-2"></i>Success!';
+      btn.style.background='#22c55e';
+      setTimeout(()=>{
+        // INTEGRATION POINT: Replace alert with: window.location.href = path;
+        alert(`✅ Login successful!\nRole: ${u.role.toUpperCase()}\nRedirecting to: ${path}\n\n💡 Integration Note:\nIn your React app, replace this alert with:\nnavigate("${path}") or window.location.href = "${path}"`);
+        btn.innerHTML='<i class="bi bi-box-arrow-in-right me-2"></i>Sign In';
+        btn.style.background='';btn.disabled=false;
+      },800);
+    }else{
+      errBox.style.display='block';
+      errMsg.textContent='Invalid email or password. Try a demo account listed below.';
+      btn.innerHTML='<i class="bi bi-box-arrow-in-right me-2"></i>Sign In';
+      btn.disabled=false;
+    }
+  },1200);
+}
+
+// ——— CONTACT FORM ———
+function submitForm(){
+  const name=document.getElementById('cf1').value;
+  const dept=document.getElementById('cf4').value;
+  if(!name||!document.getElementById('cf2').value||!dept){alert('Please fill in all required fields.');return;}
+  document.getElementById('cFormWrap').innerHTML=`
+    <div class="text-center py-5">
+      <div style="width:80px;height:80px;background:rgba(34,197,94,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#22c55e;margin:0 auto 1.5rem"><i class="bi bi-check2-circle"></i></div>
+      <h3 style="font-family:var(--font-display);margin-bottom:.75rem">Appointment Requested!</h3>
+      <p style="color:var(--text-mid);max-width:380px;margin:0 auto 2rem">Thank you, ${name}. Our care coordinator will contact you within 2 hours to confirm your <strong>${dept}</strong> appointment.</p>
+      <button onclick="resetForm()" style="background:linear-gradient(135deg,var(--primary),var(--teal));color:white;border:none;padding:.85rem 2rem;border-radius:100px;font-weight:600;cursor:pointer">Submit Another Request</button>
+    </div>`;
+}
+function resetForm(){
+  document.getElementById('cFormWrap').innerHTML=`<h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:.5rem">Book an Appointment</h3><p style="color:var(--text-mid);margin-bottom:2rem;font-size:.9rem">Fill in your details and we'll get back to you within 2 hours.</p><div class="row g-3"><div class="col-md-6"><label style="font-size:.88rem;font-weight:600;margin-bottom:.4rem;display:block">Full Name *</label><input id="cf1" type="text" placeholder="John Smith" class="form-cc"></div><div class="col-md-6"><label style="font-size:.88rem;font-weight:600;margin-bottom:.4rem;display:block">Email *</label><input id="cf2" type="email" placeholder="john@example.com" class="form-cc"></div><div class="col-md-6"><label style="font-size:.88rem;font-weight:600;margin-bottom:.4rem;display:block">Phone</label><input id="cf3" type="tel" placeholder="+1 (555) 000-0000" class="form-cc"></div><div class="col-md-6"><label style="font-size:.88rem;font-weight:600;margin-bottom:.4rem;display:block">Department *</label><select id="cf4" class="form-cc"><option value="">Select…</option><option>Cardiology</option><option>Neurology</option><option>Oncology</option><option>Orthopedics</option><option>Pediatrics</option><option>General Medicine</option></select></div><div class="col-12"><label style="font-size:.88rem;font-weight:600;margin-bottom:.4rem;display:block">Message</label><textarea id="cf5" rows="4" placeholder="Briefly describe your concern…" class="form-cc" style="resize:vertical"></textarea></div><div class="col-12"><button onclick="submitForm()" style="background:linear-gradient(135deg,var(--primary),var(--teal));color:white;border:none;padding:.85rem 2.5rem;border-radius:100px;font-weight:600;font-size:1rem;cursor:pointer;transition:all .3s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''"><i class="bi bi-calendar-check-fill me-2"></i>Request Appointment</button><p style="font-size:.8rem;color:var(--text-light);margin-top:.75rem;margin-bottom:0"><i class="bi bi-shield-lock-fill me-1" style="color:var(--teal)"></i>Your information is kept strictly confidential.</p></div></div>`;
+}
+
+// ——— STATS COUNTER ———
+function animateCount(id,target,suffix,duration){
+  const el=document.getElementById(id);
+  if(!el)return;
+  let start=0;const step=target/(duration/16);
+  const t=setInterval(()=>{start+=step;if(start>=target){el.textContent=target.toLocaleString();clearInterval(t);}else{el.textContent=Math.floor(start).toLocaleString();}},16);
+}
+function startStats(){
+  if(statsAnimated)return;
+  statsAnimated=true;
+  animateCount('n1',50000,'',2000);
+  animateCount('n2',200,'',1800);
+  animateCount('n3',120,'',1500);
+  animateCount('n4',25,'',1200);
+}
+
+// ——— SCROLL ———
+function handleScroll(){
+  const nb=document.getElementById('navbar');
+  const stb=document.getElementById('stb');
+  if(curPage==='home'){nb.classList.toggle('solid',window.scrollY>40);}
+  stb.classList.toggle('vis',window.scrollY>400);
+  // Stats trigger
+  const ss=document.getElementById('statsSection');
+  if(ss&&curPage==='home'){const r=ss.getBoundingClientRect();if(r.top<window.innerHeight-100)startStats();}
+}
+window.addEventListener('scroll',handleScroll);
+
+// ——— INIT ———
+AOS.init({duration:700,easing:'ease-out-cubic',once:true,offset:60});
+populateAll();
+showPg('home');
+</script>
+</body>
+</html>

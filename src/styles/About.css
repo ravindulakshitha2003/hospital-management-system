@@ -1,0 +1,17 @@
+.about-page{font-family:Inter, sans-serif;color:#233;}
+.about-hero{background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:64px 24px 48px;border-bottom-left-radius:24px;border-bottom-right-radius:24px}
+.about-hero .hero-content{max-width:1100px;margin:0 auto;text-align:left}
+.about-hero h1{font-size:36px;margin:0 0 8px}
+.about-hero .tagline{font-weight:600;opacity:0.95}
+.about-hero .lead{margin-top:12px;opacity:0.95;max-width:780px}
+.about-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:1100px;margin:36px auto;padding:0 20px}
+.about-values .value{background:white;border-radius:12px;padding:20px;box-shadow:0 8px 20px rgba(33,33,33,0.06);text-align:center}
+.about-values .value h3{margin-top:8px;margin-bottom:8px}
+.about-story{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1100px;margin:20px auto;padding:0 20px}
+.story-card,.mission-card{background:linear-gradient(180deg,#fff,#f7f9ff);padding:24px;border-radius:12px;box-shadow:0 6px 16px rgba(33,33,33,0.04)}
+.about-cta{background:#f6f8ff;padding:28px;border-radius:12px;max-width:900px;margin:28px auto;text-align:center}
+.about-cta .cta-buttons{display:flex;gap:12px;justify-content:center;margin-top:12px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none}
+.btn.primary{background:#667eea;color:white}
+.btn.secondary{background:transparent;border:1px solid #667eea;color:#667eea}
+@media(max-width:768px){.about-hero h1{font-size:28px}.about-story{grid-template-columns:1fr}.about-values{gap:16px}}
